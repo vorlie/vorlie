@@ -1,7 +1,6 @@
-// src/pages/BlogPost.tsx
-
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { ArrowLeft, FileText } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
@@ -13,19 +12,13 @@ import "highlight.js/styles/github-dark.css";
 
 function parsePost(slug: string, content: string): BlogPostFull | null {
   const match = content.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
-
-  if (!match) {
-    return null;
-  }
+  if (!match) return null;
 
   const frontmatter: Record<string, string> = {};
 
   for (const line of match[1].split("\n")) {
     const separator = line.indexOf(":");
-
-    if (separator === -1) {
-      continue;
-    }
+    if (separator === -1) continue;
 
     const key = line.slice(0, separator).trim();
     const value = line
@@ -73,18 +66,12 @@ export default function BlogPost() {
 
     async function loadPost() {
       setLoading(true);
-
       try {
         const response = await fetch(`/blog/posts/${slug}.md`);
-
-        if (!response.ok) {
-          return;
-        }
+        if (!response.ok) return;
 
         const content = await response.text();
-
         const parsed = parsePost(slug!, content);
-
         if (!cancelled) {
           setPost(parsed);
         }
@@ -119,10 +106,8 @@ export default function BlogPost() {
     return (
       <div className="page blog-post-page">
         <div className="blog-state">
-          <span className="material-symbols-rounded" aria-hidden="true">article</span>
-
+          <FileText size={20} aria-hidden="true" />
           <h1>Post not found</h1>
-
           <Link to="/blog" className="button button--primary">
             Back to blog
           </Link>
@@ -133,53 +118,61 @@ export default function BlogPost() {
 
   return (
     <article className="page blog-post-page">
-      <Link to="/blog" className="blog-post__back">
-        <span className="material-symbols-rounded">arrow_back</span>
-        Blog
-      </Link>
+      <div className="blog-post__top">
+        <Link to="/blog" className="blog-post__back">
+          <ArrowLeft size={14} aria-hidden="true" />
+          Back to blog
+        </Link>
+      </div>
 
-      <header className="blog-post__header">
-        <div className="page-header__eyebrow">Writing</div>
+      <header className="bento blog-post__header">
+        <div className="bento-cell">
+          <div className="blog-post__meta tabular">
+            <span className="cell-label cell-label--accent">Writing</span>
+            <span>·</span>
+            <time dateTime={post.date}>
+              {new Date(post.date).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </time>
+            <span>·</span>
+            <span>{post.readingTime} min read</span>
+          </div>
 
-        <h1>{post.title}</h1>
+          <h1>{post.title}</h1>
 
-        <div className="blog-post__meta">
-          <time dateTime={post.date}>
-            {new Date(post.date).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
-          </time>
-
-          <span>·</span>
-
-          <span>{post.readingTime} min read</span>
-        </div>
-
-        <div className="blog-post__tags">
-          {post.tags.map((tag) => (
-            <span key={tag}>#{tag}</span>
-          ))}
+          {post.tags.length > 0 && (
+            <div className="blog-post__tags">
+              {post.tags.map((tag) => (
+                <span key={tag} className="mono-tag">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </header>
 
-      <article className="blog-post__content markdown-content">
-        <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
-          rehypePlugins={[rehypeHighlight, rehypeRaw]}
-        >
-          {post.content}
-        </ReactMarkdown>
-      </article>
+      <div className="bento blog-post__body">
+        <div className="bento-cell blog-post__content markdown-content">
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            rehypePlugins={[rehypeHighlight, rehypeRaw]}
+          >
+            {post.content}
+          </ReactMarkdown>
+        </div>
+      </div>
 
       <footer className="blog-post__footer">
         <Link to="/blog" className="button button--secondary">
-          <span className="material-symbols-rounded">arrow_back</span>
+          <ArrowLeft size={14} aria-hidden="true" />
           More posts
         </Link>
 
-        <span>
+        <span className="tabular">
           {post.readingTime} min read · {new Date(post.date).getFullYear()}
         </span>
       </footer>

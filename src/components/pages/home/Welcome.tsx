@@ -1,99 +1,75 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import LanyardPresence from "../presence/LanyardPresence";
+import { ArrowUpRight } from "lucide-react";
+
 import { useLanyard } from "../../../context/LanyardContext";
-
-const rotatingText = [
-  "I build web stuff.",
-  "I play osu! and listen to music.",
-  "I like anime and tinkering.",
-];
-
+import GitHubIcon from "../../icons/GitHubIcon";
+import LanyardPresence from "../presence/LanyardPresence";
 
 export default function Welcome() {
-  const [textIndex, setTextIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [deleting, setDeleting] = useState(false);
   const { presence, connected } = useLanyard();
-
-  useEffect(() => {
-    const currentText = rotatingText[textIndex];
-
-    const timer = window.setTimeout(
-      () => {
-        if (!deleting) {
-          const next = currentText.slice(0, displayText.length + 1);
-
-          setDisplayText(next);
-
-          if (next === currentText) {
-            window.setTimeout(() => setDeleting(true), 1800);
-          }
-
-          return;
-        }
-
-        const next = currentText.slice(0, displayText.length - 1);
-
-        setDisplayText(next);
-
-        if (next === "") {
-          setDeleting(false);
-          setTextIndex((index) => (index + 1) % rotatingText.length);
-        }
-      },
-      deleting ? 45 : 100,
-    );
-
-    return () => window.clearTimeout(timer);
-  }, [displayText, deleting, textIndex]);
+  const status = presence?.discord_status ?? "offline";
 
   return (
-    <section className="welcome">
-      <div className="welcome__intro">
-        <div className="welcome__eyebrow">Welcome</div>
-
-        <h1 className="welcome__title">
-          Hi, I'm <span>Vorlie.</span>
-        </h1>
-
-        <p className="welcome__rotating">
-          {displayText}
-          <span className="welcome__cursor">|</span>
-        </p>
-
-        <p className="welcome__description">
-          I enjoy building small projects, experimenting with technology, and
-          generally tinkering with things that interest me.
-        </p>
-
-        <div className="welcome__tags">
-          <span>Self-taught developer</span>
-          <span>Poland</span>
-          <span>Building things</span>
+    <section className="bento home-hero" aria-label="Introduction and live status">
+      <div className="bento-cell home-hero__intro">
+        <div className="cell-bar">
+          <span className="cell-label cell-label--accent">
+            Poland · Self-taught developer
+          </span>
+          <span className="home-hero__live">
+            <span className={`home-hero__dot home-hero__dot--${status}`} />
+            {presence ? status : connected ? "syncing" : "connecting"}
+          </span>
         </div>
 
-        <div className="welcome__actions">
+        <h1 className="home-hero__title">
+          Vorlie<span>.</span>
+          <small>// charlie</small>
+        </h1>
+
+        <p className="home-hero__bio">
+          I build desktop tools, Rust CLIs, and web apps — mostly because I
+          wanted to see how something works and ended up making my own version.
+        </p>
+
+        <div className="home-hero__actions">
           <Link to="/projects" className="button button--primary">
-            View projects
+            Projects
+            <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
 
           <Link to="/about" className="button button--secondary">
             About me
           </Link>
+
+          <a
+            href="https://github.com/vorlie"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="button button--ghost"
+          >
+            <GitHubIcon size={14} />
+            GitHub
+          </a>
         </div>
       </div>
 
-      <div className="welcome__presence">
+      <div className="bento-cell home-hero__signal">
+        <div className="cell-bar">
+          <span className="cell-label">Now / Discord</span>
+          <Link to="/music" className="cell-action">
+            Music
+            <ArrowUpRight size={12} aria-hidden="true" />
+          </Link>
+        </div>
+
         {presence ? (
           <LanyardPresence presence={presence} />
         ) : (
-          <div className="welcome__presence-loading">
-            <span className="welcome__loading-dot" />
-
-            {connected
-              ? "Waiting for Discord..."
-              : "Connecting to Discord..."}
+          <div className="lanyard__empty">
+            <span>
+              {connected ? "Waiting for Discord..." : "Connecting to Discord..."}
+            </span>
           </div>
         )}
       </div>

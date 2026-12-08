@@ -1,4 +1,7 @@
-import "../styles/pages/about.css";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+
+import { featuredProjects } from "../data/projects";
 
 const interests = [
   "Desktop applications",
@@ -9,178 +12,134 @@ const interests = [
   "UI & theming",
 ];
 
-const languages = ["TypeScript", "JavaScript", "Rust", "Python", "SQL"];
-
-const frontend = ["React", "Vite", "HTML", "CSS"];
-
-const desktop = ["Electron", "Tauri"];
-
-const tooling = ["Node.js", "SQLite", "GraphQL", "Git", "Linux"];
-
-const currentProjects = [
-    {
-    name: "ani-cli-rs",
-    description:
-      "A fast, cross-platform anime CLI written in Rust.",
-    href: "https://github.com/vorlie/ani-cli-rs",
-  },
-  { 
-    name: "Kioku",
-    description:
-      "An AniList manager focused on making anime and manga management feel like a proper desktop application.",
-    href: "https://github.com/vorlie/kioku",
-  },
+const toolkitGroups = [
+  { title: "Languages", items: ["TypeScript", "JavaScript", "Rust", "Python", "SQL"] },
+  { title: "Frontend", items: ["React", "Vite", "HTML", "CSS"] },
+  { title: "Desktop", items: ["Electron", "Tauri"] },
+  { title: "Tooling & infra", items: ["Node.js", "SQLite", "GraphQL", "Git", "Linux"] },
 ];
 
 export default function About() {
   return (
-    <div className="page about">
-      <header className="about__header">
-        <span className="about__eyebrow">ABOUT ME</span>
-
-        <h1 className="about__title">
-          Hey, I'm <span>Charlie.</span>
-        </h1>
-
-        <p className="about__intro">
-          I'm a self-taught developer from Poland who likes taking things apart,
-          figuring out how they work, and then inevitably trying to build my own
-          version of them.
-        </p>
+    <div className="page about-page">
+      <header className="page-bar">
+        <div className="page-bar__main">
+          <span className="page-bar__eyebrow">00 / About</span>
+          <h1 className="page-bar__title">
+            Hey, I'm <span className="about-accent">Charlie</span> (Vorlie).
+          </h1>
+          <p className="page-bar__description">
+            Self-taught developer from Poland who likes taking things apart, figuring out how they work, and building my own version of them.
+          </p>
+        </div>
       </header>
 
-      <section className="about__section">
-        <div className="about__section-header">
-          <span className="about__section-number">01</span>
-
-          <div>
-            <h2>What I do</h2>
-            <p>I like building small, weird, and useful software.</p>
+      <section className="bento about-bento-two" aria-label="Background">
+        <div className="bento-cell">
+          <div className="cell-bar">
+            <span className="cell-label cell-label--accent">01 / What I do</span>
           </div>
+          <p className="about-copy">
+            I mostly work with TypeScript, React, Rust, Python, and Node.js, though I care more about making useful software than sticking to a particular stack.
+          </p>
+          <p className="about-copy">
+            Most of my projects start with a simple <em>"I wonder if I could make this myself"</em> and turn into several weeks of tinkering.
+          </p>
         </div>
 
-        <p className="about__text">
-          I mostly work with TypeScript, React, Rust, Python, and Node.js, but
-          I'm more interested in making things than sticking to a particular
-          language or framework.
-        </p>
-
-        <p className="about__text">
-          A lot of my projects start with a simple{" "}
-          <em>"I wonder if I could make this myself."</em> and then somehow turn
-          into several weeks of tinkering.
-        </p>
-      </section>
-
-      <section className="about__section">
-        <div className="about__section-header">
-          <span className="about__section-number">02</span>
-
-          <div>
-            <h2>Things I like</h2>
-            <p>A few of the things that tend to keep me busy.</p>
+        <div className="bento-cell">
+          <div className="cell-bar">
+            <span className="cell-label">02 / Outside of coding</span>
           </div>
-        </div>
-
-        <div className="about__interest-grid">
-          {interests.map((interest) => (
-            <div className="about__interest" key={interest}>
-              <span>{interest}</span>
-            </div>
-          ))}
+          <p className="about-copy">
+            I'm into games, music, anime, and messing around with technology — playing osu!, tweaking media servers, and tuning desktop setups.
+          </p>
+          <p className="about-copy">
+            I also enjoy customizing interfaces, themes, and desktop environments where there's room to make things feel a little more mine.
+          </p>
         </div>
       </section>
 
-      <section className="about__section">
-        <div className="about__section-header">
-          <span className="about__section-number">03</span>
-
-          <div>
-            <h2>Toolkit</h2>
-            <p>The stuff I reach for most often.</p>
+      <section className="bento about-bento-two" aria-label="Toolkit and interests">
+        <div className="bento-cell">
+          <div className="cell-bar">
+            <span className="cell-label">03 / Toolkit</span>
           </div>
+
+          <dl className="about-toolkit">
+            {toolkitGroups.map((group) => (
+              <div key={group.title} className="about-toolkit__row">
+                <dt>{group.title}</dt>
+                <dd>
+                  {group.items.map((item) => (
+                    <span key={item} className="mono-tag">
+                      {item}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div className="about__toolkit">
-          <ToolkitGroup title="Languages" items={languages} />
-          <ToolkitGroup title="Frontend" items={frontend} />
-          <ToolkitGroup title="Desktop" items={desktop} />
-          <ToolkitGroup title="Tooling & infrastructure" items={tooling} />
+        <div className="bento-cell">
+          <div className="cell-bar">
+            <span className="cell-label">04 / Things I like</span>
+          </div>
+
+          <div className="about-interests">
+            {interests.map((interest) => (
+              <span key={interest} className="about-interest">
+                {interest}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="about__section">
-        <div className="about__section-header">
-          <span className="about__section-number">04</span>
-
-          <div>
-            <h2>Current projects</h2>
-            <p>What I'm spending my time building.</p>
+      <section className="bento about-projects-bento" aria-label="Currently building">
+        <div className="bento-cell about-projects__head">
+          <div className="cell-bar" style={{ marginBottom: 0 }}>
+            <span className="cell-label">05 / Currently building</span>
+            <Link to="/projects" className="cell-action">
+              All projects
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
           </div>
         </div>
 
-        <div className="about__projects">
-          {currentProjects.map((project) => (
-            <a
-              className="about__project"
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              key={project.name}
-            >
+        {featuredProjects.map((project) => {
+          const inner = (
+            <>
               <div>
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
               </div>
+              <ArrowUpRight size={15} className="about-project__arrow" aria-hidden="true" />
+            </>
+          );
 
-              <span className="about__project-arrow">↗</span>
+          return project.internal ? (
+            <Link
+              key={project.id}
+              to={project.href}
+              className="bento-cell bento-cell--interactive about-project"
+            >
+              {inner}
+            </Link>
+          ) : (
+            <a
+              key={project.id}
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bento-cell bento-cell--interactive about-project"
+            >
+              {inner}
             </a>
-          ))}
-        </div>
+          );
+        })}
       </section>
-
-      <section className="about__section about__section--last">
-        <div className="about__section-header">
-          <span className="about__section-number">05</span>
-
-          <div>
-            <h2>Outside of coding</h2>
-            <p>Because computers aren't the only thing I care about.</p>
-          </div>
-        </div>
-
-        <p className="about__text">
-          I'm into games, music, anime, and generally messing around with
-          technology. I play games like osu! and spend a frankly unreasonable
-          amount of time tinkering with software, mods, media servers, and
-          desktop setups.
-        </p>
-
-        <p className="about__text">
-          I also enjoy customizing things -- themes, interfaces, desktop
-          environments, and basically anything where there's an opportunity to
-          make something feel a little more mine.
-        </p>
-      </section>
-    </div>
-  );
-}
-
-interface ToolkitGroupProps {
-  title: string;
-  items: string[];
-}
-
-function ToolkitGroup({ title, items }: ToolkitGroupProps) {
-  return (
-    <div className="about__toolkit-group">
-      <h3>{title}</h3>
-
-      <div className="about__toolkit-items">
-        {items.map((item) => (
-          <span key={item}>{item}</span>
-        ))}
-      </div>
     </div>
   );
 }

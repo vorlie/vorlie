@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Check, Copy } from "lucide-react";
 
 const friendButtons = [
   {
@@ -26,11 +27,6 @@ const friendButtons = [
     imgSrc: "https://pre1ude.dev/blankie.png",
     alt: "pre1ude.dev",
   },
-  //{
-  //  href: "https://deepy.me/",
-  //  imgSrc: "/images/deepy.png",
-  //  alt: "deepy.me",
-  //},
   {
     href: "https://specifix.dev/",
     imgSrc: "https://specifix.dev/images/88x31.png",
@@ -51,7 +47,7 @@ const friendButtons = [
     href: "https://dvop.fyi",
     imgSrc: "https://dvop.fyi/images/frank.png",
     alt: "dvop.fyi",
-  }
+  },
 ];
 
 const myButtonCode =
@@ -64,57 +60,59 @@ export default function Buttons88x31() {
     try {
       await navigator.clipboard.writeText(myButtonCode);
       setCopied(true);
-
-      window.setTimeout(() => {
-        setCopied(false);
-      }, 2500);
+      window.setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
     }
   };
 
   return (
-    <section className="buttons88">
-      <div className="buttons88__header">
-        <div>
-          <span className="section-eyebrow">THE INTERNET</span>
-          <h2>Friends &amp; cool people</h2>
+    <section className="bento buttons88" aria-label="88x31 web ring">
+      <div className="bento-cell buttons88__cell">
+        <div className="cell-bar">
+          <span className="cell-label">
+            04 / The Internet · {friendButtons.length} sites
+          </span>
+
+          <button
+            type="button"
+            className="buttons88__copy"
+            onClick={handleCopy}
+          >
+            {copied ? (
+              <>
+                <Check size={12} aria-hidden="true" />
+                Copied HTML
+              </>
+            ) : (
+              <>
+                <Copy size={12} aria-hidden="true" />
+                Get my button
+              </>
+            )}
+          </button>
         </div>
 
-        <span className="buttons88__count">{friendButtons.length} sites</span>
-      </div>
-
-      <p className="buttons88__description">
-        Little corners of the internet I like visiting.
-      </p>
-
-      <div className="buttons88__grid">
-        {friendButtons.map((button) => (
-          <a
-            key={button.href}
-            href={button.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="buttons88__button"
-            title={button.alt}
-          >
-            <img
-              src={button.imgSrc}
-              alt={button.alt}
-              width={88}
-              height={31}
-              loading="lazy"
-            />
-          </a>
-        ))}
-      </div>
-
-      <div className="buttons88__footer">
-        <span>Want to link back?</span>
-
-        <button type="button" onClick={handleCopy}>
-          {copied ? "Copied!" : "Get my button"}
-        </button>
+        <div className="buttons88__grid">
+          {friendButtons.map((button) => (
+            <a
+              key={button.href}
+              href={button.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="buttons88__button"
+              title={button.alt}
+            >
+              <img
+                src={button.imgSrc}
+                alt={button.alt}
+                width={88}
+                height={31}
+                loading="lazy"
+              />
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

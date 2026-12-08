@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowUpRight, FileText } from "lucide-react";
 
 import type { BlogPost } from "../types/blog";
 
@@ -14,13 +15,10 @@ export default function Blog() {
     async function loadPosts() {
       try {
         const response = await fetch("/blog/posts.json");
-
         if (!response.ok) {
           throw new Error(`Failed to load posts: ${response.status}`);
         }
-
         const data = (await response.json()) as BlogPost[];
-
         if (!cancelled) {
           setPosts(data);
         }
@@ -51,13 +49,12 @@ export default function Blog() {
 
   return (
     <div className="page blog-page">
-      <header className="page-header">
-        <div>
-          <div className="page-header__eyebrow">Writing</div>
-          <h1 className="page-header__title">Blog</h1>
-          <p className="page-header__description">
-            Thoughts on development, Linux, technology, and whatever I happen to
-            be tinkering with.
+      <header className="page-bar">
+        <div className="page-bar__main">
+          <span className="page-bar__eyebrow">Writing</span>
+          <h1 className="page-bar__title">Blog</h1>
+          <p className="page-bar__description">
+            Thoughts on development, Linux, technology, and whatever I happen to be tinkering with.
           </p>
         </div>
       </header>
@@ -69,7 +66,7 @@ export default function Blog() {
             className={`filter-chip ${selectedTag === null ? "filter-chip--active" : ""}`}
             onClick={() => setSelectedTag(null)}
           >
-            All
+            All <span className="tabular">({posts.length})</span>
           </button>
 
           {tags.map((tag) => (
@@ -92,46 +89,35 @@ export default function Blog() {
         </div>
       ) : filteredPosts.length === 0 ? (
         <div className="blog-state">
-          <span className="material-symbols-rounded">article</span>
+          <FileText size={18} aria-hidden="true" />
           <p>No posts found.</p>
         </div>
       ) : (
-        <div className="blog-list">
+        <div className="bento blog-list">
           {filteredPosts.map((post) => (
             <Link
               key={post.slug}
               to={`/blog/${post.slug}`}
-              className="blog-card"
+              className="bento-cell bento-cell--interactive blog-row"
             >
-              <div className="blog-card__content">
-                <div className="blog-card__meta">
-                  <time dateTime={post.date}>
-                    {new Date(post.date).toLocaleDateString("en-US", {
-                      year: "numeric",
-                      month: "short",
-                      day: "numeric",
-                    })}
-                  </time>
+              <div className="blog-row__meta tabular">
+                <time dateTime={post.date}>{post.date}</time>
+                <span>{post.readingTime} min read</span>
+              </div>
 
-                  <span>·</span>
-
-                  <span>{post.readingTime} min read</span>
-                </div>
-
-                <h2 className="blog-card__title">{post.title}</h2>
-
-                <p className="blog-card__excerpt">{post.excerpt}</p>
-
-                <div className="blog-card__tags">
+              <div className="blog-row__main">
+                <h2 className="blog-row__title">{post.title}</h2>
+                <p className="blog-row__excerpt">{post.excerpt}</p>
+                <div className="blog-row__tags">
                   {post.tags.map((tag) => (
-                    <span key={tag}>#{tag}</span>
+                    <span key={tag} className="mono-tag">
+                      #{tag}
+                    </span>
                   ))}
                 </div>
               </div>
 
-              <span className="material-symbols-rounded blog-card__arrow">
-                arrow_forward
-              </span>
+              <ArrowUpRight size={16} className="blog-row__arrow" aria-hidden="true" />
             </Link>
           ))}
         </div>

@@ -1,3 +1,5 @@
+import { PlayCircle } from "lucide-react";
+
 import ActivityTimestamp from "./ActivityTimestamp";
 import { Activity } from "../../../types/lanyard";
 import { extractImageUrl } from "../../../utils/helpers";
@@ -28,7 +30,7 @@ export default function ActivityCard({ activity }: ActivityCardProps) {
           <img src={image} alt="" className="activity-card__image" />
         ) : (
           <div className="activity-card__placeholder">
-            <span className="material-symbols-rounded">play_circle</span>
+            <PlayCircle size={18} aria-hidden="true" />
           </div>
         )}
 
@@ -68,22 +70,16 @@ function getActivityLabel(activity: Activity): string {
   switch (activity.type) {
     case 0:
       return "Playing";
-
     case 1:
       return "Streaming";
-
     case 2:
       return "Listening";
-
     case 3:
       return "Watching";
-
     case 4:
       return "Custom status";
-
     case 5:
       return "Competing";
-
     default:
       return "Activity";
   }

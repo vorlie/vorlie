@@ -1,6 +1,6 @@
 [
   {
-    "slug": "blogpost_volume_initialization",
+    "slug": "volume_initialization",
     "title": "Fixing Startup Volume Spikes Across MPV and Web Audio in Electron",
     "date": "2026-11-17",
     "tags": [
@@ -15,7 +15,7 @@
     "readingTime": 4
   },
   {
-    "slug": "blogpost_word_level_lyrics",
+    "slug": "word_level_lyrics",
     "title": "Implementing Word-Level Lyrics Sync (and Why My First Karaoke Animation Flickered)",
     "date": "2026-11-17",
     "tags": [

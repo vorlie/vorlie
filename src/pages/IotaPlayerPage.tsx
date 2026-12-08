@@ -15,7 +15,7 @@ import {
   Mic2,
   X,
 } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import GitHubIcon from "../components/icons/GitHubIcon";
 import {
   FALLBACK_METADATA,
   fetchIotaPlayerData,
@@ -74,7 +74,7 @@ export default function IotaPlayerPage({ tab = "overview" }: IotaPlayerPageProps
   const [activeShot, setActiveShot] = useState<IotaScreenshot | null>(null);
 
   useEffect(() => {
-    document.querySelector(".main-frame__content")?.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
   }, [tab]);
 
   useEffect(() => {
@@ -140,7 +140,7 @@ export default function IotaPlayerPage({ tab = "overview" }: IotaPlayerPageProps
             rel="noopener noreferrer"
             className="button button--secondary"
           >
-            <FaGithub />
+            <GitHubIcon size={14} />
             GitHub
             <ExternalLink size={13} />
           </a>

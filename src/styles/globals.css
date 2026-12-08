@@ -4,16 +4,11 @@
 @import "./components.css";
 
 @import "./layout/shell.css";
-@import "./layout/mainframe.css";
-@import "./layout/sidebar.css";
-@import "./layout/sidebarprofile.css";
-@import "./layout/mobilenav.css";
+@import "./layout/topnav.css";
 
-@import "./pages/home/welcome.css";
-@import "./pages/home/featuredprojects.css";
-@import "./pages/home/projectcards.css";
-@import "./pages/home/buttons88x31.css";
+@import "./pages/home.css";
 @import "./pages/projects.css";
+@import "./pages/iotaplayer.css";
 @import "./pages/about.css";
 @import "./pages/blog.css";
 @import "./pages/blogpost.css";
@@ -23,8 +18,8 @@
 @import "./pages/motion.css";
 
 @import "./lanyard/card.css";
-@import "./lanyard/timestamp.css";
 @import "./lanyard/presence.css";
+@import "./lanyard/timestamp.css";
 
 *,
 *::before,
@@ -32,15 +27,16 @@
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
-  width: 100%;
-  height: 100%;
-  margin: 0;
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+
   background: var(--color-background);
   color: var(--color-text);
 
@@ -48,6 +44,10 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100dvh;
 }
 
 h1,
@@ -77,7 +77,7 @@ a {
 
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

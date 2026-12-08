@@ -84,7 +84,7 @@ export const FALLBACK_METADATA: IotaMetadata = {
     "IotaPlayer indexes your local audio library into SQLite and pairs native MPV playback (with an automatic Web Audio fallback) with word- and line-synchronized lyrics, a 10-band parametric equalizer, speed and pitch presets, smart playlists, library statistics, and Discord Rich Presence.",
   status: "active",
   category: "desktop-app",
-  accentColor: "#ffa7a7",
+  accentColor: "#8cc8ff",
   platforms: ["windows", "macos", "linux"],
   languages: ["en", "pl"],
   repo: {

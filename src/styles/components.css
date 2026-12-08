@@ -1,89 +1,173 @@
-/* styles/components.css — Shared UI primitives */
+/* styles/components.css — Swiss Bento UI primitives */
 
 /* ---------- Page composition ---------- */
 
 .page {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 16px;
   width: 100%;
-  max-width: var(--content-max-width);
-  margin: 0 auto;
-  padding-bottom: 32px;
 }
 
-.page-header {
+/* ---------- Bento hairline grid ---------- */
+
+.bento {
+  display: grid;
+  gap: 1px;
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+}
+
+.bento-cell {
+  background: var(--color-surface);
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.bento-cell--flush {
+  padding: 0;
+}
+
+.bento-cell--interactive {
+  transition: background var(--transition-fast);
+}
+
+.bento-cell--interactive:hover {
+  background: var(--color-surface-raised);
+}
+
+/* ---------- Cell metadata bars ---------- */
+
+.cell-bar {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
-.page-header__eyebrow,
-.section-eyebrow {
-  display: block;
-  margin-bottom: 8px;
-
-  color: var(--color-accent);
-  font-family: var(--font-display);
+.cell-label,
+.mono-label {
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
-.page-header h1,
-.page-header__title {
-  margin: 0;
+.cell-label--accent {
+  color: var(--color-accent);
+}
 
+.cell-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.cell-action:hover {
+  color: var(--color-accent);
+}
+
+/* ---------- Compact page header bar ---------- */
+
+.page-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+}
+
+.page-bar__main {
+  min-width: 0;
+}
+
+.page-bar__eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.page-bar__title {
+  margin: 0;
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
-.page-header p,
-.page-header__description {
-  max-width: 60ch;
-  margin: 12px 0 0;
-
+.page-bar__description {
+  margin: 6px 0 0;
+  max-width: 62ch;
   color: var(--color-text-secondary);
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-@media (max-width: 800px) {
-  .page {
-    gap: 24px;
-  }
+.page-bar__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
 
-  .page-header {
-    align-items: flex-start;
+@media (max-width: 720px) {
+  .page-bar {
     flex-direction: column;
-    gap: 16px;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .bento-cell {
+    padding: 16px;
   }
 }
 
-/* ---------- Buttons (Material 3 / Pixel pill) ---------- */
+/* ---------- Buttons ---------- */
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
 
-  min-height: 40px;
-  padding: 0 20px;
+  min-height: 34px;
+  padding: 0 14px;
 
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
 
   font-family: var(--font-display);
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
 
@@ -96,11 +180,6 @@
 
 .button:active {
   transform: scale(0.98);
-}
-
-.button .material-symbols-rounded {
-  font-size: 18px;
-  line-height: 1;
 }
 
 .button--primary {
@@ -123,30 +202,44 @@
   border-color: var(--color-accent-muted);
 }
 
+.button--ghost {
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.button--ghost:hover {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
 /* ---------- Filter chips ---------- */
 
 .filter-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .filter-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 34px;
-  padding: 0 14px;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 11px;
 
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
 
   background: var(--color-surface);
   color: var(--color-text-secondary);
 
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
+  text-decoration: none;
 
   transition:
     background var(--transition-fast),
@@ -155,13 +248,13 @@
 }
 
 .filter-chip:hover {
-  background: var(--color-surface-hover);
+  background: var(--color-surface-raised);
   border-color: var(--color-border-strong);
   color: var(--color-text);
 }
 
 .filter-chip--active {
-  border-color: transparent;
+  border-color: var(--color-accent);
   background: var(--color-accent-muted);
   color: var(--color-accent);
 }
@@ -170,4 +263,25 @@
   background: var(--color-accent-muted);
   border-color: var(--color-accent);
   color: var(--color-accent);
+}
+
+/* ---------- Mono tags ---------- */
+
+.tag,
+.mono-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-raised);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }

@@ -1,4 +1,6 @@
-import { FaGithub, FaStar, FaCodeBranch, FaExternalLinkAlt } from "react-icons/fa";
+import { ExternalLink, GitFork, Star } from "lucide-react";
+
+import GitHubIcon from "../../icons/GitHubIcon";
 import { GitHubRepository } from "../../../types/github";
 
 interface ProjectCardProps {
@@ -9,8 +11,18 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article className="project-card">
       <div className="project-card__top">
-        <div className="project-card__icon">
-          <FaGithub />
+        <div className="project-card__title-wrap">
+          <GitHubIcon size={14} className="project-card__icon" />
+          <h2>
+            <a
+              href={project.html_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-card__name-link"
+            >
+              {project.name}
+            </a>
+          </h2>
         </div>
 
         <div className="project-card__links">
@@ -19,8 +31,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`View ${project.name} on GitHub`}
+            title="GitHub repository"
           >
-            <FaGithub />
+            <GitHubIcon size={14} />
           </a>
 
           {project.homepage && (
@@ -29,24 +42,23 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Open ${project.name} website`}
+              title="Live site"
             >
-              <FaExternalLinkAlt />
+              <ExternalLink size={14} />
             </a>
           )}
         </div>
       </div>
 
       <div className="project-card__body">
-        <h2>{project.name}</h2>
-
-        <p>
-          {project.description || "No description provided."}
-        </p>
+        <p>{project.description || "No description provided."}</p>
 
         {project.topics.length > 0 && (
           <div className="project-card__topics">
             {project.topics.slice(0, 4).map((topic) => (
-              <span key={topic}>{topic}</span>
+              <span key={topic} className="mono-tag">
+                {topic}
+              </span>
             ))}
           </div>
         )}
@@ -62,17 +74,17 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           )}
         </div>
 
-        <div className="project-card__stats">
+        <div className="project-card__stats tabular">
           {project.stargazers_count > 0 && (
             <span>
-              <FaStar />
+              <Star size={12} aria-hidden="true" />
               {project.stargazers_count}
             </span>
           )}
 
           {project.forks_count > 0 && (
             <span>
-              <FaCodeBranch />
+              <GitFork size={12} aria-hidden="true" />
               {project.forks_count}
             </span>
           )}

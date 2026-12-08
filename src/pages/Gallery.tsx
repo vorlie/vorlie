@@ -1,12 +1,13 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { createPortal } from "react-dom";
+import { ChevronLeft, ChevronRight, Image as ImageIcon, X, ZoomIn } from "lucide-react";
 
 const variants = {
   enter: (direction: number) => ({
-    x: direction > 0 ? 300 : -300,
+    x: direction > 0 ? 240 : -240,
     opacity: 0,
-    scale: 0.9,
+    scale: 0.94,
   }),
   center: {
     x: 0,
@@ -14,9 +15,9 @@ const variants = {
     scale: 1,
   },
   exit: (direction: number) => ({
-    x: direction < 0 ? 300 : -300,
+    x: direction < 0 ? 240 : -240,
     opacity: 0,
-    scale: 0.9,
+    scale: 0.94,
   }),
 };
 
@@ -32,9 +33,8 @@ const WORKER_URL = "https://gallery-api.vorlie.pl/";
 export default function Gallery() {
   const [images, setImages] = useState<GalleryImage[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [direction, setDirection] = useState(0); // -1 for left, 1 for right
+  const [direction, setDirection] = useState(0);
 
   useEffect(() => {
     fetch(WORKER_URL)
@@ -46,20 +46,14 @@ export default function Gallery() {
         const validImages = data.filter((img: GalleryImage) => {
           try {
             const url = new URL(img.url, window.location.origin);
-
-            // 1. Must be in /images/ path
             const isInImagesPath = url.pathname.startsWith("/images/");
-
-            // 2. Must be an actual image file
             const isImage = /\.(png|jpe?g|webp|gif|avif)$/i.test(url.pathname);
-
             return isInImagesPath && isImage;
           } catch {
             return false;
           }
         });
         setImages(validImages);
-        setIsLoading(false);
       })
       .catch((error: unknown) => {
         console.error("Failed to load gallery:", error);
@@ -81,7 +75,6 @@ export default function Gallery() {
     [images.length],
   );
 
-  // Keyboard navigation
   useEffect(() => {
     if (selectedIndex === null) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -115,7 +108,7 @@ export default function Gallery() {
             }}
             aria-label="Close gallery"
           >
-            <span className="material-symbols-rounded">close</span>
+            <X size={18} aria-hidden="true" />
           </button>
 
           <button
@@ -127,7 +120,7 @@ export default function Gallery() {
             }}
             aria-label="Previous image"
           >
-            <span className="material-symbols-rounded">chevron_left</span>
+            <ChevronLeft size={20} aria-hidden="true" />
           </button>
 
           <button
@@ -139,7 +132,7 @@ export default function Gallery() {
             }}
             aria-label="Next image"
           >
-            <span className="material-symbols-rounded">chevron_right</span>
+            <ChevronRight size={20} aria-hidden="true" />
           </button>
 
           <AnimatePresence mode="wait" custom={direction}>
@@ -151,14 +144,8 @@ export default function Gallery() {
               animate="center"
               exit="exit"
               transition={{
-                x: {
-                  type: "tween",
-                  duration: 0.2,
-                  ease: "easeOut",
-                },
-                opacity: {
-                  duration: 0.15,
-                },
+                x: { type: "tween", duration: 0.18, ease: "easeOut" },
+                opacity: { duration: 0.15 },
               }}
               className="gallery-lightbox__content"
               onClick={(event) => event.stopPropagation()}
@@ -171,15 +158,11 @@ export default function Gallery() {
 
               <div className="gallery-lightbox__caption">
                 <h2>{images[selectedIndex].title}</h2>
-
-                <p>
-                  {new Date(
-                    images[selectedIndex].uploadedAt,
-                  ).toLocaleDateString(undefined, {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
+                <p className="tabular">
+                  {new Date(images[selectedIndex].uploadedAt).toLocaleDateString(
+                    undefined,
+                    { year: "numeric", month: "short", day: "numeric" },
+                  )}
                 </p>
               </div>
             </motion.div>
@@ -191,14 +174,20 @@ export default function Gallery() {
 
   return (
     <div className="page gallery-page">
-      <header className="page-header">
-        <div>
-          <span className="page-header__eyebrow">Arasaka Dataterm</span>
-          <h1 className="page-header__title">Gallery</h1>
-          <p className="page-header__description">
-            Property of Arasaka Corporation
+      <header className="page-bar">
+        <div className="page-bar__main">
+          <span className="page-bar__eyebrow">Visuals</span>
+          <h1 className="page-bar__title">Gallery</h1>
+          <p className="page-bar__description">
+            Screenshots, setups, and snapshots.
           </p>
         </div>
+
+        {!isLoading && images.length > 0 && (
+          <div className="page-bar__actions">
+            <span className="mono-tag tabular">{images.length} items</span>
+          </div>
+        )}
       </header>
 
       {isLoading ? (
@@ -207,8 +196,7 @@ export default function Gallery() {
         </div>
       ) : images.length === 0 ? (
         <div className="gallery-page__empty">
-          <span className="material-symbols-rounded">photo_library</span>
-
+          <ImageIcon size={22} aria-hidden="true" />
           <h2>No images found</h2>
           <p>The gallery is currently empty.</p>
         </div>
@@ -220,12 +208,9 @@ export default function Gallery() {
               type="button"
               className="gallery-card"
               aria-label={`View ${image.title}`}
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{
-                duration: 0.35,
-                delay: index * 0.05,
-              }}
+              transition={{ duration: 0.25, delay: Math.min(index * 0.03, 0.3) }}
               onClick={() => setSelectedIndex(index)}
             >
               <img
@@ -238,17 +223,16 @@ export default function Gallery() {
               <div className="gallery-card__overlay">
                 <div>
                   <h3>{image.title}</h3>
-
-                  <time>
+                  <time className="tabular">
                     {new Date(image.uploadedAt).toLocaleDateString(undefined, {
                       year: "numeric",
-                      month: "long",
+                      month: "short",
                       day: "numeric",
                     })}
                   </time>
                 </div>
 
-                <span className="material-symbols-rounded">zoom_in</span>
+                <ZoomIn size={16} aria-hidden="true" />
               </div>
             </motion.button>
           ))}

@@ -1,92 +1,107 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 
-import MotionEntry from "../components/pages/motion/MotionEntry";
+import GitHubIcon from "../components/icons/GitHubIcon";
 import ProjectGrid from "../components/pages/projects/ProjectGrid";
 import { useGitHubRepos } from "../hooks/useGitHubRepos";
-import "../styles/pages/iotaplayer.css";
 
 export default function Projects() {
   const { repositories, loading, error } = useGitHubRepos();
-
   const [language, setLanguage] = useState("all");
 
-  const languages = useMemo(() => {
-    const values = repositories
-      .map((repo) => repo.language)
-      .filter((value): value is string => Boolean(value));
-
-    return [...new Set(values)].sort();
+  const languageCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const repo of repositories) {
+      if (repo.language) {
+        counts.set(repo.language, (counts.get(repo.language) ?? 0) + 1);
+      }
+    }
+    return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, [repositories]);
 
   const filteredProjects = useMemo(() => {
-    if (language === "all") {
-      return repositories;
-    }
-
+    if (language === "all") return repositories;
     return repositories.filter((repo) => repo.language === language);
   }, [repositories, language]);
 
   return (
     <div className="page projects-page">
-      <header className="page-header">
-        <div>
-          <span className="page-header__eyebrow">
-            GitHub
-          </span>
-
-          <h1>Projects</h1>
-
-          <p>
-            Things I've built, experimented with, and occasionally
-            wondered why I started.
+      <header className="page-bar">
+        <div className="page-bar__main">
+          <span className="page-bar__eyebrow">Work / GitHub</span>
+          <h1 className="page-bar__title">Projects</h1>
+          <p className="page-bar__description">
+            Things I've built, experimented with, and occasionally wondered why I started.
           </p>
         </div>
 
-        <a
-          href="https://github.com/vorlie"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="button button--secondary"
-        >
-          View GitHub
-        </a>
+        <div className="page-bar__actions">
+          <a
+            href="https://github.com/vorlie"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="button button--secondary"
+          >
+            <GitHubIcon size={14} />
+            GitHub
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        </div>
       </header>
 
-      <MotionEntry />
+      <section className="bento projects-spotlight" aria-label="Featured showcases">
+        <Link
+          to="/projects/iotaplayer"
+          className="bento-cell bento-cell--interactive projects-spotlight__item"
+        >
+          <img
+            src="/images/projects/iotaplayer.svg"
+            alt=""
+            className="projects-spotlight__icon"
+          />
+          <div className="projects-spotlight__text">
+            <span className="cell-label cell-label--accent">Desktop App</span>
+            <strong>IotaPlayer</strong>
+            <span>Local-first music player with word-synced lyrics, MPV &amp; Web Audio EQ</span>
+          </div>
+          <ArrowUpRight size={16} className="projects-spotlight__arrow" aria-hidden="true" />
+        </Link>
 
-      <Link to="/projects/iotaplayer" className="iotaplayer-entry">
-        <img
-          src="/images/projects/iotaplayer.svg"
-          alt="IotaPlayer icon"
-          className="iotaplayer-entry__icon"
-        />
-        <span className="iotaplayer-entry__text">
-          <strong>IotaPlayer</strong>
-          <span>Local-first desktop music player with word-synced lyrics, MPV &amp; Web Audio EQ</span>
-        </span>
-        <ArrowUpRight size={18} className="iotaplayer-entry__arrow" aria-hidden="true" />
-      </Link>
+        <Link
+          to="/motion"
+          className="bento-cell bento-cell--interactive projects-spotlight__item"
+        >
+          <span className="projects-spotlight__play" aria-hidden="true">
+            <Play size={16} fill="currentColor" />
+          </span>
+          <div className="projects-spotlight__text">
+            <span className="cell-label">Portfolio</span>
+            <strong>Motion design</strong>
+            <span>Music visualizers and After Effects motion work</span>
+          </div>
+          <ArrowUpRight size={16} className="projects-spotlight__arrow" aria-hidden="true" />
+        </Link>
+      </section>
 
-      {!loading && !error && languages.length > 0 && (
+      {!loading && !error && languageCounts.length > 0 && (
         <div className="filter-chips" role="group" aria-label="Filter by language">
           <button
             type="button"
             className={`filter-chip ${language === "all" ? "filter-chip--active" : ""}`}
             onClick={() => setLanguage("all")}
           >
-            All
+            All <span className="tabular">({repositories.length})</span>
           </button>
 
-          {languages.map((item) => (
+          {languageCounts.map(([item, count]) => (
             <button
               type="button"
               key={item}
               className={`filter-chip ${language === item ? "filter-chip--active" : ""}`}
               onClick={() => setLanguage(item)}
             >
-              {item}
+              {item} <span className="tabular">({count})</span>
             </button>
           ))}
         </div>
@@ -95,7 +110,7 @@ export default function Projects() {
       {loading && (
         <div className="projects-status">
           <span className="projects-status__dot" />
-          Loading projects from GitHub...
+          Loading repositories from GitHub...
         </div>
       )}
 
@@ -106,9 +121,7 @@ export default function Projects() {
         </div>
       )}
 
-      {!loading && !error && (
-        <ProjectGrid projects={filteredProjects} />
-      )}
+      {!loading && !error && <ProjectGrid projects={filteredProjects} />}
     </div>
   );
 }

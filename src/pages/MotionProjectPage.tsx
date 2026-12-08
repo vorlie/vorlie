@@ -17,9 +17,8 @@ export default function MotionProjectPage() {
   const { slug } = useParams<{ slug: string }>();
   const project = getMotionProject(slug);
 
-  // MainFrame scrolls its own container, so reset it when the project changes.
   useEffect(() => {
-    document.querySelector(".main-frame__content")?.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
   }, [slug]);
 
   if (!project) {

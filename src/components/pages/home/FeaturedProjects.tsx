@@ -1,100 +1,128 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 
-interface Project {
-  name: string;
-  description: string;
-  tags: string[];
-  href: string;
-  accent?: string;
-}
-
-const projects: Project[] = [
-  {
-    name: "Iota Player",
-    description:
-      "A local-first desktop music player.",
-    tags: ["React", "TypeScript", "Electron"],
-    href: "https://github.com/vorlie/iotaplayer-rewrite",
-    accent: "#ffa7a7",
-  },
-  {
-    name: "Kioku",
-    description:
-      "A desktop AniList manager for keeping track of anime and manga.",
-    tags: ["React", "Tauri", "Rust", "AniList"],
-    href: "https://github.com/vorlie/kioku",
-    accent: "#d27b7b",
-  },
-  {
-    name: "ani-cli-rs",
-    description:
-      "A cross-platform Rust port of ani-cli with two independent Anikoto catalogs and native MegaPlay/KotoCDN playback..",
-    tags: ["Rust", "cli", "cross-platform"],
-    href: "https://github.com/vorlie/ani-cli-rs",
-    accent: "#d99a5b",
-  },
-];
+import { featuredProjects } from "../../../data/projects";
+import { motionProjects, sortMotionProjects } from "../../../data/motion";
 
 export default function FeaturedProjects() {
+  const sortedMotion = sortMotionProjects(motionProjects);
+  const featuredMotion =
+    sortedMotion.find((project) => project.featured) ?? sortedMotion[0];
+
   return (
-    <section className="featured-projects">
-      <header className="featured-projects__header">
-        <div>
-          <span className="section-eyebrow">WORK & EXPERIMENTS</span>
-
-          <h2>Featured projects</h2>
-
-          <p>
-            A few things I've built, maintained, or spent
-            an unreasonable amount of time tinkering with.
-          </p>
+    <section className="bento home-work" aria-label="Selected work">
+      <div className="bento-cell home-work__header">
+        <div className="cell-bar" style={{ marginBottom: 0 }}>
+          <span className="cell-label">01 / Selected Work</span>
+          <Link to="/projects" className="cell-action">
+            All projects
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </Link>
         </div>
+      </div>
 
-        <Link
-          to="/projects"
-          className="featured-projects__link"
-        >
-          View all
-          <ArrowUpRight size={15} />
-        </Link>
-      </header>
-
-      <div className="featured-projects__grid">
-        {projects.map((project) => (
-          <a
-            key={project.name}
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="home-project-card"
-            style={{
-              "--project-accent": project.accent,
-            } as React.CSSProperties}
-          >
-            <div className="home-project-card__top">
-              <span className="home-project-card__indicator" />
+      {featuredProjects.map((project) => {
+        const content = (
+          <>
+            <div className="home-work__card-top">
+              <div className="home-work__title-row">
+                <span
+                  className="home-work__dot"
+                  style={{ background: project.accent }}
+                />
+                <h3>{project.name}</h3>
+                {project.badge && (
+                  <span className="home-work__badge">{project.badge}</span>
+                )}
+              </div>
 
               <ArrowUpRight
-                size={18}
-                className="home-project-card__arrow"
+                size={15}
+                className="home-work__arrow"
+                aria-hidden="true"
               />
             </div>
 
-            <div className="home-project-card__content">
-              <h3>{project.name}</h3>
+            <p className="home-work__desc">{project.description}</p>
 
-              <p>{project.description}</p>
-            </div>
-
-            <div className="home-project-card__tags">
+            <div className="home-work__tags">
               {project.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
+                <span key={tag} className="mono-tag">
+                  {tag}
+                </span>
               ))}
             </div>
+          </>
+        );
+
+        return project.internal ? (
+          <Link
+            key={project.id}
+            to={project.href}
+            className="bento-cell bento-cell--interactive home-work__card"
+          >
+            {content}
+          </Link>
+        ) : (
+          <a
+            key={project.id}
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bento-cell bento-cell--interactive home-work__card"
+          >
+            {content}
           </a>
-        ))}
-      </div>
+        );
+      })}
+
+      {featuredMotion && (
+        <div className="bento-cell home-work__motion">
+          <Link
+            to={`/motion/${featuredMotion.slug}`}
+            className="home-work__motion-link"
+          >
+            <div className="home-work__motion-thumb">
+              {featuredMotion.poster ? (
+                <img
+                  src={featuredMotion.poster}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <Play size={16} fill="currentColor" aria-hidden="true" />
+              )}
+            </div>
+
+            <div className="home-work__motion-info">
+              <span className="cell-label cell-label--accent">
+                Motion · {featuredMotion.category}
+              </span>
+              <strong>{featuredMotion.title}</strong>
+              <span>
+                Music by {featuredMotion.artist.name}
+                {featuredMotion.specs?.resolution
+                  ? ` · ${featuredMotion.specs.resolution}`
+                  : ""}
+                {featuredMotion.specs?.frameRate
+                  ? ` @ ${featuredMotion.specs.frameRate}`
+                  : ""}
+              </span>
+            </div>
+
+            <span className="home-work__motion-cta">
+              Watch
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </span>
+          </Link>
+
+          <Link to="/motion" className="home-work__motion-all">
+            All motion
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

@@ -1,23 +1,25 @@
-// components/layout/AppShell.tsx
-
-import { ReactNode } from "react";
-import Sidebar from "./Sidebar";
-import MainFrame from "./MainFrame";
-import MobileNav from "./MobileNav";
+import { ReactNode, useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import TopNav from "./TopNav";
+import SiteFooter from "./SiteFooter";
 
 interface AppShellProps {
   children: ReactNode;
 }
 
 export default function AppShell({ children }: AppShellProps) {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [pathname]);
+
   return (
-    <div className="app-shell">
-      <div
-        className="app-background"
-      />
-      <MobileNav />
-      <Sidebar />
-      <MainFrame>{children}</MainFrame>
+    <div className="site-shell">
+      <div className="site-bg" aria-hidden="true" />
+      <TopNav />
+      <main className="site-main">{children}</main>
+      <SiteFooter />
     </div>
   );
 }
