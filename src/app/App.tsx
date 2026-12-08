@@ -10,7 +10,6 @@ import About from "../pages/About";
 import Blog from "../pages/Blog";
 import BlogPost from "../pages/BlogPost";
 import Gallery from "../pages/Gallery";
-import Music from "../pages/Music";
 import Motion from "../pages/Motion";
 import MotionProjectPage from "../pages/MotionProjectPage";
 
@@ -30,7 +29,6 @@ export default function App() {
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/gallery" element={<Gallery/>}/>
-            <Route path="/music" element={<Music />} />
             <Route path="/motion" element={<Motion />} />
             <Route path="/motion/:slug" element={<MotionProjectPage />} />
 

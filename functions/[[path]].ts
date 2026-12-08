@@ -18,11 +18,6 @@ const routeMetadata: Record<string, RouteMetadata> = {
     title: "Home | vorlie",
     description: "My personal corner of the internet.",
   },
-  "/music": {
-    title: "Music | vorlie",
-    description:
-      "Check out what I'm listening to! Real-time stats from Last.fm.",
-  },
   "/about": {
     title: "About | vorlie",
     description: "A little about me and my work.",

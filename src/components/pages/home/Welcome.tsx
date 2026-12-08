@@ -57,10 +57,9 @@ export default function Welcome() {
       <div className="bento-cell home-hero__signal">
         <div className="cell-bar">
           <span className="cell-label">Now / Discord</span>
-          <Link to="/music" className="cell-action">
-            Music
-            <ArrowUpRight size={12} aria-hidden="true" />
-          </Link>
+          {presence?.discord_user?.username && (
+            <span className="cell-label">@{presence.discord_user.username}</span>
+          )}
         </div>
 
         {presence ? (
